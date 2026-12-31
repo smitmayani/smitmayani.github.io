@@ -1,0 +1,125 @@
+/* keeps the headline the same width if the web font does not load */
+@font-face{font-family:'Serif Fallback';src:local('Georgia');size-adjust:84%}
+@font-face{font-family:'Serif Fallback';font-weight:700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:82%}
+:root{
+  --ink:#0b0626; --text:#33303f; --steel:#8fa3bb; --mist:#dfe5ec; --rule:#ececef; --frame:#776f7c;
+  --serif:'Crimson Text','Serif Fallback',Georgia,serif; --sans:'Plus Jakarta Sans','Avenir Next','Segoe UI',sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--frame);color:var(--text);font:400 18px/1.6 var(--sans);padding:clamp(8px,2vw,28px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--steel);outline-offset:4px}
+.skip{position:absolute;left:-999px;background:#fff;padding:8px 16px;z-index:9}
+.skip:focus{left:16px;top:16px}
+.sheet{position:relative;max-width:1440px;margin:auto;overflow:hidden;box-shadow:0 12px 40px #2b243866;
+  background:#fff;isolation:isolate}
+/* four faint vertical guides behind the nav and first screen */
+.hero::before{content:'';position:absolute;z-index:-1;inset:-140px 0 0;background:linear-gradient(90deg,transparent 11%,var(--rule) 0 calc(11% + 2px),transparent 0 24%,var(--rule) 0 calc(24% + 2px),transparent 0 77%,var(--rule) 0 calc(77% + 2px),transparent 0 89.5%,var(--rule) 0 calc(89.5% + 2px),transparent 0)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo svg{width:24px;fill:currentColor}
+.nav nav{display:flex;gap:36px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:16px;font-weight:600;color:var(--ink);padding:8px 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-color:var(--ink)}
+.btn{background:var(--ink);color:#fff;font-size:16px;font-weight:600;text-decoration:none;padding:12px 26px;border-radius:99px;white-space:nowrap}
+.btn:hover{background:#2a2350}
+
+/* hero: every measure uses --u so the composition scales as one piece */
+.hero{--u:min(.95vw,1.72vh,14px);position:relative;height:calc(49*var(--u));min-height:430px}
+.stage{position:absolute;inset:0;font-size:inherit}
+.stage{--top:calc(2.5*var(--u))}
+.photo{position:absolute;left:50%;top:var(--top);width:calc(43*var(--u));height:calc(43*var(--u));margin-left:calc(-21.5*var(--u));border-radius:50%;overflow:hidden;background:var(--ink)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.word{position:absolute;font:700 calc(8*var(--u))/1 var(--serif);letter-spacing:.05em;color:#000;white-space:nowrap}
+.photo .word{color:#fff;margin-top:calc(-1*var(--top))}
+.data{right:calc(50% + 11.6*var(--u));top:calc(14*var(--u))}
+.analyst{left:calc(50% + 9.4*var(--u));top:calc(31*var(--u))}
+.focus{position:absolute;left:calc(50% + 15*var(--u));top:calc(41*var(--u));font:400 clamp(18px,1.9vw,25px)/1.2 var(--serif);letter-spacing:.03em;color:#000}
+.hello,.resume{position:absolute;font-family:var(--serif);font-size:20px;letter-spacing:.07em;color:#000}
+.hello{left:0;top:calc(5*var(--u));padding:0 6px 4px max(14px,1.5vw);border-bottom:3px solid #000}
+.resume{right:0;top:calc(14*var(--u));line-height:1.5}
+.resume span{display:block;padding:0 max(14px,1.5vw) 0 4px}
+.resume span:first-child{border-bottom:3px solid #000}
+.goal{position:absolute;left:11.6%;bottom:calc(2*var(--u));width:240px;line-height:1.4;font-size:16px;color:var(--ink)}
+.goal h2{font:700 40px/1 var(--serif);letter-spacing:.05em;color:var(--ink);margin-bottom:4px}
+
+.block{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:32px;padding:clamp(48px,7vw,96px) var(--pad)}
+.block>h2{font:700 clamp(38px,3.4vw,48px)/1 var(--serif);letter-spacing:.03em;color:#000}
+.block.wide{grid-template-columns:1fr;background:var(--mist)}
+.body{max-width:900px}
+.lead{font:400 clamp(24px,2.3vw,31px)/1.35 var(--serif);color:#000;margin-bottom:20px}
+.body>p{max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:32px}
+.facts div{max-width:290px}
+dt{font-weight:700;color:var(--ink)}
+.skills div{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding:14px 0;border-top:1px solid #cfcfd6}
+.skills div:last-child{border-bottom:1px solid #cfcfd6}
+
+.jobs article{display:grid;grid-template-columns:200px 1fr;gap:4px 24px}
+.jobs article+article{margin-top:44px}
+.when{padding-top:4px}
+h3{font:700 28px/1.2 var(--serif);color:#000}
+.where{color:#5a5669;margin:2px 0 10px}
+ul{padding-left:20px}
+li{margin-bottom:6px;max-width:66ch}
+li::marker{color:var(--steel)}
+
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px}
+.project{display:flex;flex-direction:column;text-decoration:none}
+.project h3{margin:18px 0 6px}
+.tech{color:#4f5b6b;margin:8px 0 12px}
+.more{margin-top:auto;align-self:flex-start;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink)}
+.project:hover .more{border-color:var(--steel)}
+.pic{aspect-ratio:16/10;background:var(--steel);overflow:hidden;color:var(--ink);transition:background .2s}
+.project:hover .pic{background:#a3b5ca}
+.layers{display:flex;align-items:flex-end;gap:8px;padding:0 24px}
+.layers span{flex:1;background:#fff;padding:12px;height:42%;font:700 21px/1.1 var(--serif)}
+.layers span:nth-child(2){height:62%}.layers span:nth-child(3){height:82%;background:var(--ink);color:#fff}
+.layers i{display:block;font:400 15px/1.3 var(--sans);margin-top:4px}
+.shot{padding:22px 32px 0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:24px}
+.kpis span{background:#fff;display:grid;place-items:center;font:600 18px var(--serif)}
+.figure{display:grid;align-content:center;padding:28px}
+.figure strong{font:700 clamp(54px,6vw,84px)/1 var(--serif)}
+.schema{display:grid;place-items:center;padding:8px}.schema svg{width:100%}
+.bars{display:grid;align-content:center;gap:8px;padding:20px 24px;font-size:16px}
+.bars span{display:flex;justify-content:space-between;width:var(--w);background:#fff;padding:5px 10px;white-space:nowrap}
+.bars span:nth-of-type(1){background:var(--ink);color:#fff}
+
+.contact{background:var(--ink);color:#e6e8f0;padding:clamp(56px,8vw,112px) var(--pad) 32px}
+.contact h2{font:700 clamp(44px,7vw,92px)/1 var(--serif);letter-spacing:.03em;color:#fff;margin-bottom:16px}
+.mail{display:inline-block;font:400 clamp(23px,3vw,38px) var(--serif);color:#fff;text-underline-offset:6px;margin:16px 0}
+.links a{display:inline-block;padding:8px 0;margin-right:28px}
+.contact small{display:block;margin-top:56px;font-size:15px;color:#aab0c4}
+
+@media (prefers-reduced-motion:no-preference){
+  .data{animation:in .8s .1s both cubic-bezier(.2,.7,.2,1);--x:-40px}
+  .analyst{animation:in .8s .2s both cubic-bezier(.2,.7,.2,1);--x:40px}
+  @keyframes in{from{opacity:0;transform:translateX(var(--x))}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1050px){.projects{grid-template-columns:repeat(2,1fr)}.block{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:8px 16px}
+  .nav nav{order:3;width:100%}
+  .btn{padding:10px 20px}
+  .hero{--u:1.9vw;height:auto;min-height:0;padding-bottom:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  .hello,.resume,.goal{position:static}
+  .hello{justify-self:start;margin-top:20px}
+  .stage{position:relative;inset:auto;grid-column:1/-1;height:calc(60*var(--u))}
+  .stage{--top:calc(8*var(--u))}
+  .word{font-size:15vw}
+  .data{left:calc(50% - 42vw);right:auto;top:0}
+  .analyst{left:auto;right:calc(50% - 42vw);top:calc(52*var(--u))}
+  .focus{position:static;order:1;grid-column:1/-1;text-align:right;padding-right:var(--pad);margin-top:-20px;font-size:20px}
+  .stage{order:0}
+  .hello{order:-1}
+  .goal{order:3;grid-column:1/-1;width:auto;padding:0 var(--pad)}
+  .resume{order:4;align-self:start}
+  .jobs article,.skills div{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+}
