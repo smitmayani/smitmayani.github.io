@@ -122,9 +122,19 @@
 
 <section class="block wide" id="projects">
   <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects by skill" hidden>
+    <button type="button" data-skill="all" aria-pressed="true">All</button>
+    <button type="button" data-skill="sql" aria-pressed="false">SQL</button>
+    <button type="button" data-skill="power-bi" aria-pressed="false">Power BI</button>
+    <button type="button" data-skill="tableau" aria-pressed="false">Tableau</button>
+    <button type="button" data-skill="python-ml" aria-pressed="false">Python &amp; ML</button>
+    <button type="button" data-skill="data-engineering" aria-pressed="false">Data engineering</button>
+    <button type="button" data-skill="automation" aria-pressed="false">AI automation</button>
+  </div>
+  <p class="sr" role="status" id="filter-status"></p>
   <div class="projects">
 
-    <a class="project" href="https://github.com/smitmayani/job-application-automation" target="_blank" rel="noopener">
+    <a class="project" data-skills="automation" href="https://github.com/smitmayani/job-application-automation" target="_blank" rel="noopener">
       <div class="pic figure" aria-hidden="true"><strong>71%</strong><span>less time per application, from 52 to 15 minutes</span></div>
       <h3>Job Application Automation</h3>
       <p>My master’s thesis: a pipeline that turns a job link into a cover letter draft, with a human check of every letter.</p>
@@ -132,7 +142,7 @@
       <span class="more">Read case study</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/sql-data-warehouse" target="_blank" rel="noopener">
+    <a class="project" data-skills="sql data-engineering" href="https://github.com/smitmayani/sql-data-warehouse" target="_blank" rel="noopener">
       <div class="pic layers" aria-hidden="true"><span>Bronze<i>raw</i></span><span>Silver<i>cleaned</i></span><span>Gold<i>star schema</i></span></div>
       <h3>SQL Data Warehouse</h3>
       <p>Six CRM and ERP files turned into a star schema, with cleaning rules and data quality checks. A guided project that I extended.</p>
@@ -140,7 +150,7 @@
       <span class="more">View code</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/hospitality-kpi-dashboard" target="_blank" rel="noopener">
+    <a class="project" data-skills="power-bi sql" href="https://github.com/smitmayani/hospitality-kpi-dashboard" target="_blank" rel="noopener">
       <div class="pic shot"><img src="assets/hotel-dashboard.jpg" width="1000" height="530" alt="Part of the hotel dashboard: key figures and revenue by category" loading="lazy" style="object-position:left top"></div>
       <h3>Hotel KPI Dashboard</h3>
       <p>Occupancy, room rates and revenue for a fictional hotel group with 25 properties. Weekends are far fuller than weekdays.</p>
@@ -148,7 +158,7 @@
       <span class="more">View project</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/credit-card-dashboard" target="_blank" rel="noopener">
+    <a class="project" data-skills="tableau sql" href="https://github.com/smitmayani/credit-card-dashboard" target="_blank" rel="noopener">
       <div class="pic shot"><img src="assets/credit-card-dashboard.jpg" width="1000" height="644" alt="Part of the credit card dashboard: key figures, card types and quarterly revenue" loading="lazy" style="object-position:left top"></div>
       <h3>Credit Card Dashboard</h3>
       <p>Shows which customers and cards bring in the revenue across 10,108 customers. Blue cards make up 83% of it.</p>
@@ -156,7 +166,7 @@
       <span class="more">View project</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/carbon-credit-analysis" target="_blank" rel="noopener">
+    <a class="project" data-skills="sql" href="https://github.com/smitmayani/carbon-credit-analysis" target="_blank" rel="noopener">
       <div class="pic figure" aria-hidden="true"><strong>11 of 15</strong><span>sample companies cut emissions but used more carbon credits</span></div>
       <h3>Carbon Credit Analysis</h3>
       <p>Compares emission cuts, carbon credits and climate targets in a relational database. Uses illustrative data.</p>
@@ -164,7 +174,7 @@
       <span class="more">View code</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/bitcoin-price-prediction" target="_blank" rel="noopener">
+    <a class="project" data-skills="python-ml" href="https://github.com/smitmayani/bitcoin-price-prediction" target="_blank" rel="noopener">
       <div class="pic bars"><p>Prediction error (RMSE), lower is better</p>
         <span style="--w:70.1%">Baseline<b>1,186</b></span><span style="--w:70.3%">Linear Regression<b>1,190</b></span><span style="--w:100%">Random Forest<b>1,693</b></span></div>
       <h3>Bitcoin Price Prediction</h3>
@@ -173,7 +183,7 @@
       <span class="more">View code</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/Tableau_Sales_Dashboard" target="_blank" rel="noopener">
+    <a class="project" data-skills="tableau" href="https://github.com/smitmayani/Tableau_Sales_Dashboard" target="_blank" rel="noopener">
       <div class="pic shot"><img src="assets/sales-dashboard.png" width="384" height="384" alt="Part of the sales dashboard: key figures, top sales people and monthly trend" loading="lazy"></div>
       <h3>Sales Dashboard</h3>
       <p>Revenue, margin, monthly targets, top sales people and regional performance for a retail data set.</p>
@@ -181,7 +191,7 @@
       <span class="more">View project</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/Tableau_HR_Dashboard" target="_blank" rel="noopener">
+    <a class="project" data-skills="tableau" href="https://github.com/smitmayani/Tableau_HR_Dashboard" target="_blank" rel="noopener">
       <div class="pic figure" aria-hidden="true"><strong>16.12%</strong><span>overall attrition across 1,470 employees</span></div>
       <h3>HR Attrition Dashboard</h3>
       <p>Explores who leaves, and how job role, overtime, age and pay relate to attrition, using the IBM sample data set.</p>
@@ -189,7 +199,7 @@
       <span class="more">View project</span>
     </a>
 
-    <a class="project" href="https://github.com/smitmayani/SQL-Telecom-Schema" target="_blank" rel="noopener">
+    <a class="project" data-skills="sql" href="https://github.com/smitmayani/SQL-Telecom-Schema" target="_blank" rel="noopener">
       <div class="pic schema" aria-hidden="true">
         <svg viewBox="0 0 400 220"><g fill="none" stroke="#0b0626" stroke-width="1.5"><path d="M110 60h90M200 60h90M200 78v64M200 110H75v32M200 110h125v32"/></g><g fill="#fff"><path d="M20 42h110v36H20zM145 42h110v36H145zM270 42h110v36H270zM20 142h110v36H20zM145 142h110v36H145zM270 142h110v36H270z"/></g><g fill="#0b0626" font-family="Plus Jakarta Sans,sans-serif" font-size="14" text-anchor="middle"><text x="75" y="65">customer</text><text x="200" y="65">subscription</text><text x="325" y="65">service_plan</text><text x="75" y="165">bill</text><text x="200" y="165">data_usage</text><text x="325" y="165">call_record</text></g></svg>
       </div>
@@ -227,5 +237,32 @@
 </footer>
 
 </div>
+<script>
+// Project filter. A link such as ?skill=sql#projects opens the page with a filter already set.
+(() => {
+  const bar = document.querySelector('.filters');
+  const buttons = [...bar.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('.project')];
+  const status = document.getElementById('filter-status');
+  const show = skill => {
+    cards.forEach(c => { c.hidden = skill !== 'all' && !c.dataset.skills.split(' ').includes(skill); });
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.skill === skill));
+  };
+  bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const skill = button.dataset.skill;
+    show(skill);
+    const count = cards.filter(c => !c.hidden).length;
+    status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
+    const url = new URL(location);
+    skill === 'all' ? url.searchParams.delete('skill') : url.searchParams.set('skill', skill);
+    try { history.replaceState(null, '', url); } catch {}
+  });
+  const wanted = new URLSearchParams(location.search).get('skill');
+  if (buttons.some(b => b.dataset.skill === wanted)) show(wanted);
+})();
+</script>
 </body>
 </html>
