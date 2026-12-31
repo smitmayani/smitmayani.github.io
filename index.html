@@ -71,7 +71,7 @@
     <div><dt>Query and code</dt><dd>SQL, T-SQL, Python, DAX, Google Apps Script</dd></div>
     <div><dt>Dashboards</dt><dd>Tableau, Power BI, Power Query, Excel</dd></div>
     <div><dt>Machine learning</dt><dd>scikit-learn, pandas, NumPy, matplotlib</dd></div>
-    <div><dt>Automation</dt><dd>n8n, Make, Ollama, OpenRouter</dd></div>
+    <div><dt>Automation</dt><dd>n8n, Make, OpenRouter</dd></div>
     <div><dt>Working tools</dt><dd>Git and GitHub, Docker, Jira, Notion</dd></div>
   </dl>
 </section>
@@ -124,11 +124,52 @@
   <h2>Projects</h2>
   <div class="projects">
 
+    <a class="project" href="https://github.com/smitmayani/job-application-automation" target="_blank" rel="noopener">
+      <div class="pic figure" aria-hidden="true"><strong>71%</strong><span>less time per application, from 52 to 15 minutes</span></div>
+      <h3>Job Application Automation</h3>
+      <p>My master’s thesis: a pipeline that turns a job link into a cover letter draft, with a human check of every letter.</p>
+      <p class="tech">n8n, Docker, Firecrawl, LLMs</p>
+      <span class="more">Read case study</span>
+    </a>
+
     <a class="project" href="https://github.com/smitmayani/sql-data-warehouse" target="_blank" rel="noopener">
       <div class="pic layers" aria-hidden="true"><span>Bronze<i>raw</i></span><span>Silver<i>cleaned</i></span><span>Gold<i>star schema</i></span></div>
       <h3>SQL Data Warehouse</h3>
       <p>Six CRM and ERP files turned into a star schema, with cleaning rules and data quality checks. A guided project that I extended.</p>
       <p class="tech">SQL Server, T-SQL, ETL</p>
+      <span class="more">View code</span>
+    </a>
+
+    <a class="project" href="https://github.com/smitmayani/hospitality-kpi-dashboard" target="_blank" rel="noopener">
+      <div class="pic shot"><img src="assets/hotel-dashboard.jpg" width="1000" height="530" alt="Part of the hotel dashboard: key figures and revenue by category" loading="lazy" style="object-position:left top"></div>
+      <h3>Hotel KPI Dashboard</h3>
+      <p>Occupancy, room rates and revenue for a fictional hotel group with 25 properties. Weekends are far fuller than weekdays.</p>
+      <p class="tech">Power BI, DAX, Power Query, SQL</p>
+      <span class="more">View project</span>
+    </a>
+
+    <a class="project" href="https://github.com/smitmayani/credit-card-dashboard" target="_blank" rel="noopener">
+      <div class="pic shot"><img src="assets/credit-card-dashboard.jpg" width="1000" height="644" alt="Part of the credit card dashboard: key figures, card types and quarterly revenue" loading="lazy" style="object-position:left top"></div>
+      <h3>Credit Card Dashboard</h3>
+      <p>Shows which customers and cards bring in the revenue across 10,108 customers. Blue cards make up 83% of it.</p>
+      <p class="tech">Tableau, SQL</p>
+      <span class="more">View project</span>
+    </a>
+
+    <a class="project" href="https://github.com/smitmayani/carbon-credit-analysis" target="_blank" rel="noopener">
+      <div class="pic figure" aria-hidden="true"><strong>11 of 15</strong><span>sample companies cut emissions but used more carbon credits</span></div>
+      <h3>Carbon Credit Analysis</h3>
+      <p>Compares emission cuts, carbon credits and climate targets in a relational database. Uses illustrative data.</p>
+      <p class="tech">SQL, SQLite, window functions, CTEs</p>
+      <span class="more">View code</span>
+    </a>
+
+    <a class="project" href="https://github.com/smitmayani/bitcoin-price-prediction" target="_blank" rel="noopener">
+      <div class="pic bars"><p>Prediction error (RMSE), lower is better</p>
+        <span style="--w:70.1%">Baseline<b>1,186</b></span><span style="--w:70.3%">Linear Regression<b>1,190</b></span><span style="--w:100%">Random Forest<b>1,693</b></span></div>
+      <h3>Bitcoin Price Prediction</h3>
+      <p>Tests three models against assuming that the price stays the same. None of them beat it, which is the main lesson.</p>
+      <p class="tech">Python, scikit-learn, pandas</p>
       <span class="more">View code</span>
     </a>
 
@@ -138,14 +179,6 @@
       <p>Revenue, margin, monthly targets, top sales people and regional performance for a retail data set.</p>
       <p class="tech">Tableau, LOD expressions, table calculations</p>
       <span class="more">View project</span>
-    </a>
-
-    <a class="project" href="https://solid-zephyr-d00.notion.site/Hospitality-KPI-Analysis-with-Power-BI-1f1c595182a980f4a4c0c21abc1bd31c" target="_blank" rel="noopener">
-      <div class="pic kpis" aria-hidden="true"><span>Revenue</span><span>RevPAR</span><span>ADR</span><span>Occupancy</span><span>DSRN</span><span>Realisation</span></div>
-      <h3>Hospitality KPI Dashboard</h3>
-      <p>Tracks eight hotel KPIs, including occupancy, average daily rate and revenue per room, across a sample hotel group.</p>
-      <p class="tech">Power BI, DAX, Power Query</p>
-      <span class="more">Read case study</span>
     </a>
 
     <a class="project" href="https://github.com/smitmayani/Tableau_HR_Dashboard" target="_blank" rel="noopener">
@@ -164,15 +197,6 @@
       <p>Nine-table schema for a mobile provider, with queries for billing, overages, heavy users and network load.</p>
       <p class="tech">MySQL, CTEs, window functions</p>
       <span class="more">View code</span>
-    </a>
-
-    <a class="project" href="https://solid-zephyr-d00.notion.site/Bitcoin-Price-Prediction-using-Machine-Learning-1d7c595182a98000b5a5d631a841f2e3" target="_blank" rel="noopener">
-      <div class="pic bars"><p>Prediction error (RMSE), lower is better</p>
-        <span style="--w:72%">Linear Regression<b>1,455</b></span><span style="--w:79.2%">Random Forest<b>1,599</b></span><span style="--w:100%">KNN<b>2,020</b></span></div>
-      <h3>Bitcoin Price Prediction</h3>
-      <p>Compares three models across three feature selection methods. The simplest one, Linear Regression, had the lowest error.</p>
-      <p class="tech">Python, scikit-learn, pandas</p>
-      <span class="more">Read case study</span>
     </a>
 
   </div>
