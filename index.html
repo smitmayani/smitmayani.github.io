@@ -241,7 +241,54 @@
 </footer>
 
 </div>
+
+<!-- AI resume chat. The app address is set only here, in the button's href. -->
+<a class="chat-open" id="chat-open" href="https://ai-resume-chatbot-kzyqzyuet2pa5cwotnv8tz.streamlit.app/" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+  Chat with my AI
+</a>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header>
+    <h2 id="chat-title">Smit’s AI assistant</h2>
+    <button type="button" class="chat-close" aria-label="Close chat">×</button>
+  </header>
+  <div class="chat-body"></div>
+  <p class="chat-help">Not loading? It may be asleep. <a class="chat-tab" target="_blank" rel="noopener">Open it in a new tab</a></p>
+</section>
+
 <script>
+// Chat popup. The chatbot loads on the first click, and stays loaded so closing keeps the conversation.
+(() => {
+  const open = document.getElementById('chat-open');
+  const chat = document.getElementById('chat');
+  const close = chat.querySelector('.chat-close');
+  chat.querySelector('.chat-tab').href = open.href;
+  open.setAttribute('role', 'button');
+  open.setAttribute('aria-expanded', 'false');
+  open.setAttribute('aria-controls', 'chat');
+  const toggle = show => {
+    chat.hidden = !show;
+    open.setAttribute('aria-expanded', show);
+    document.body.classList.toggle('chat-is-open', show);
+    (show ? close : open).focus();
+  };
+  open.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!chat.querySelector('iframe')) {
+      const frame = document.createElement('iframe');
+      // The app's inner page. Streamlit's own wrapper (/?embed=true) shrinks it to 150px high.
+      frame.src = new URL('~/+/?embed=true', open.href);
+      frame.title = 'Chat with Smit’s AI resume';
+      chat.querySelector('.chat-body').append(frame);
+    }
+    toggle(true);
+  });
+  open.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); open.click(); } });
+  close.addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) toggle(false); });
+})();
+
 // Project filter. A link such as ?skill=sql#projects opens the page with a filter already set.
 (() => {
   const bar = document.querySelector('.filters');
